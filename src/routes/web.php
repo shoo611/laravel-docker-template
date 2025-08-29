@@ -10,9 +10,7 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::get('/todo','TodoController@index'); 
-Route::get('/todo/create', 'TodoController@create'); 
+Route::get('/todo', 'TodoController@index')->name('todo.index');
 Route::get('/todo/create', 'TodoController@create')->name('todo.create');
 Route::post('/todo', 'TodoController@store')->name('todo.store');
-Route::get('/todo', 'TodoController@index')->name('todo.index'); // ルート名の定義
+Route::get('/todo/{id}', 'TodoController@show')->name('todo.show');
